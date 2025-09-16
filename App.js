@@ -161,9 +161,9 @@ function RecipeFormScreen() {
 
 
 export default function App() {
-  return <LoginScreen />;
+  // return <LoginScreen />;
   // return <SignupScreen />;
-  // return <RecipeFormScreen />;
+  return <RecipeFormScreen />;
 }
 
 const styles = StyleSheet.create({
@@ -203,8 +203,8 @@ const styles = StyleSheet.create({
   label: { color: COLORS.hint, marginTop: 4, marginBottom: 6 },
   durationRow: { flexDirection: "row", alignItems: "center", marginBottom: 4 },
   picker: {
-    width: 120,
-    height: 40,
+    width: 150,
+    height: 50,
     borderWidth: 1,
     borderColor: COLORS.outline,
     borderRadius: 6,
