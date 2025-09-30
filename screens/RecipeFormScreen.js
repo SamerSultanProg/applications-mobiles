@@ -12,7 +12,6 @@ import { validateRecipeDraft } from '../utils/validators';
 import { Toast } from 'toastify-react-native';
 
 export default function RecipeFormScreen({ mode, initialRecipe, onBackToList }) {
-  const isWeb = Platform.OS === 'web';
   const { addRecipe } = useRecipes();
 
   const radios = useMemo(
@@ -29,8 +28,6 @@ export default function RecipeFormScreen({ mode, initialRecipe, onBackToList }) 
   const [hours, setHours] = useState(initialRecipe?.durationHours ?? 0);
   const [mins, setMins] = useState(initialRecipe?.durationMinutes ?? 0);
   const [desc, setDesc] = useState(initialRecipe?.description ?? '');
-
-  const pickerBoxStyle = isWeb ? { width: 120 } : { flex: 1 };
 
   const onSave = () => {
     const draft = {
@@ -74,12 +71,12 @@ export default function RecipeFormScreen({ mode, initialRecipe, onBackToList }) 
 
         <Text style={styles.label}>Duration</Text>
         <View style={styles.durationRow}>
-          <View style={[styles.pickerBox, pickerBoxStyle]}>
+          <View style={styles.pickerBox}>
             <Picker
               selectedValue={hours}
               onValueChange={setHours}
-              style={[styles.picker, isWeb ? { color: '#000' } : { color: '#fff' }]}
-              dropdownIconColor={isWeb ? undefined : '#fff'}
+              style={[styles.picker, { color: '#fff' }]}
+              dropdownIconColor="#fff"
               itemStyle={Platform.OS === 'ios' ? { fontSize: 16 } : undefined}
             >
               {Array.from({ length: 13 }).map((_, i) => (
@@ -90,12 +87,12 @@ export default function RecipeFormScreen({ mode, initialRecipe, onBackToList }) 
 
           <Text style={styles.colon}>:</Text>
 
-          <View style={[styles.pickerBox, pickerBoxStyle]}>
+          <View style={styles.pickerBox}>
             <Picker
               selectedValue={mins}
               onValueChange={setMins}
-              style={[styles.picker, isWeb ? { color: '#000' } : { color: '#fff' }]}
-              dropdownIconColor={isWeb ? undefined : '#fff'}
+              style={[styles.picker, { color: '#fff' }]}
+              dropdownIconColor="#fff"
               itemStyle={Platform.OS === 'ios' ? { fontSize: 16 } : undefined}
             >
               {Array.from({ length: 60 }).map((_, i) => (
@@ -110,7 +107,7 @@ export default function RecipeFormScreen({ mode, initialRecipe, onBackToList }) 
           value={desc}
           onChangeText={setDesc}
           multiline
-          style={styles.textArea}
+          style={[styles.textArea, styles.textAreaFill]}
         />
 
         {mode === 'add'
@@ -123,7 +120,8 @@ export default function RecipeFormScreen({ mode, initialRecipe, onBackToList }) 
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: COLORS.teal },
-  wrapper: { width: '92%', maxWidth: PHONE_MAX_W, alignSelf: 'center', padding: 16, gap: 12 },
+
+  wrapper: { flex: 1, width: '92%', maxWidth: PHONE_MAX_W, alignSelf: 'center', padding: 16, gap: 12 },
 
   radios: { justifyContent: 'space-between', paddingHorizontal: 6, marginBottom: 4 },
 
@@ -131,8 +129,8 @@ const styles = StyleSheet.create({
 
   durationRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
 
-  // More vertical room + center content to avoid clipping (Android)
   pickerBox: {
+    flex: 1,
     borderWidth: 1,
     borderColor: COLORS.outline,
     borderRadius: 6,
@@ -141,7 +139,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 
-  // Match inner picker height to wrapper height
   picker: {
     height: Platform.select({ android: 52, default: 44 }),
     backgroundColor: 'transparent',
@@ -149,5 +146,6 @@ const styles = StyleSheet.create({
 
   colon: { color: COLORS.white, marginHorizontal: 10, fontSize: 16 },
 
-  textArea: { height: 260, textAlignVertical: 'top', marginTop: 6 },
+  textArea: { textAlignVertical: 'top', marginTop: 6 },
+  textAreaFill: { flex: 1, minHeight: 260, height: undefined },
 });
