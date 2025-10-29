@@ -1,43 +1,49 @@
 import React, { useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { View, Text, StyleSheet } from 'react-native';
-import { COLORS, PHONE_MAX_W } from '../theme';
+import { View, StyleSheet, Pressable, Text } from 'react-native';
 import TextField from '../components/TextField';
 import PrimaryButton from '../components/PrimaryButton';
+import { COLORS, PHONE_MAX_W } from '../theme';
 import { useRecipes } from '../data/recipeStore';
-import { Toast } from 'toastify-react-native';
 
 export default function LoginScreen({ goSignup, goList }) {
-  const { validateLogin } = useRecipes();
-  const [u, setU] = useState('');
-  const [p, setP] = useState('');
+  const { login } = useRecipes();
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
 
-  const onLogin = () => {
-    if (!u || !p) return Toast.info('Username or password empty');
-    if (!validateLogin(u, p)) return Toast.info('Invalid username or password');
-    goList();
+  const onLogin = async () => {
+    const ok = await login(username.trim(), password);
+    if (ok) goList();
   };
 
   return (
     <SafeAreaView style={styles.safe}>
-      <View style={styles.center}>
-        <View style={styles.card}>
-          <TextField placeholder="Username" value={u} onChangeText={setU} />
-          <View style={{ height: 14 }} />
-          <TextField placeholder="Password" secureTextEntry value={p} onChangeText={setP} />
-          <View style={{ height: 16 }} />
-          <PrimaryButton title="Log in" onPress={onLogin} />
-          <View style={{ height: 16 }} />
-          <Text onPress={goSignup} style={styles.link}>Sign up!</Text>
-        </View>
+      <View style={styles.wrap}>
+        <TextField placeholder="Username" value={username} onChangeText={setUsername} />
+        <TextField placeholder="Password" value={password} onChangeText={setPassword} secureTextEntry />
+        <PrimaryButton title="Login" onPress={onLogin} />
+
+        <Pressable onPress={goSignup} hitSlop={8} style={styles.link}>
+          <Text style={styles.linkText}>Sign up!</Text>
+        </Pressable>
       </View>
     </SafeAreaView>
   );
 }
 
+const PURPLE = '#673ab7';
+
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: COLORS.teal },
-  center: { flex: 1, justifyContent: 'center' },
-  card: { width: '86%', maxWidth: PHONE_MAX_W, alignSelf: 'center' },
-  link: { color: '#2E1CD5', textAlign: 'center' },
+  wrap: {
+    flex: 1,
+    width: '92%',
+    maxWidth: PHONE_MAX_W,
+    alignSelf: 'center',
+    padding: 16,
+    gap: 12,
+    justifyContent: 'center',
+  },
+  link: { alignSelf: 'center', marginTop: 8 },
+  linkText: { color: PURPLE, fontSize: 14, fontWeight: '600' },
 });

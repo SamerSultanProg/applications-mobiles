@@ -12,7 +12,7 @@ import { validateRecipeDraft } from '../utils/validators';
 import { Toast } from 'toastify-react-native';
 
 export default function RecipeFormScreen({ mode, initialRecipe, onBackToList }) {
-  const { addRecipe } = useRecipes();
+  const { addRecipe, updateRecipe, deleteRecipe } = useRecipes();
 
   const radios = useMemo(
     () => [
@@ -29,8 +29,9 @@ export default function RecipeFormScreen({ mode, initialRecipe, onBackToList }) 
   const [mins, setMins] = useState(initialRecipe?.durationMinutes ?? 0);
   const [desc, setDesc] = useState(initialRecipe?.description ?? '');
 
-  const onSave = () => {
+  const onSave = async () => {
     const draft = {
+      id: initialRecipe?.id,
       category: selectedId ? Number(selectedId) : null,
       name,
       durationHours: Number(hours),
@@ -40,16 +41,21 @@ export default function RecipeFormScreen({ mode, initialRecipe, onBackToList }) 
     const err = validateRecipeDraft(draft);
     if (err) return Toast.info(err);
 
-    addRecipe(draft);
-    Toast.success('Recipe added');
+    if (mode === 'edit') {
+      await updateRecipe(draft);
+    } else {
+      await addRecipe(draft);
+    }
     onBackToList();
   };
 
-  const onDelete = () => {
-    Toast.info('Back to list');
+  const onDelete = async () => {
+    if (!initialRecipe?.id) return onBackToList();
+    await deleteRecipe(initialRecipe.id);
     onBackToList();
   };
 
+  // Collapsed picker text stays white; dropdown items black on Android/Web
   const itemColor = Platform.select({ ios: '#fff', android: '#000', web: '#000' });
 
   return (
@@ -112,9 +118,14 @@ export default function RecipeFormScreen({ mode, initialRecipe, onBackToList }) 
           style={[styles.textArea, styles.textAreaFill]}
         />
 
-        {mode === 'add'
-          ? <PrimaryButton title="Save" onPress={onSave} />
-          : <PrimaryButton title="Delete" onPress={onDelete} />}
+        {mode === 'add' ? (
+          <PrimaryButton title="Save" onPress={onSave} />
+        ) : (
+          <View style={{ gap: 10 }}>
+            <PrimaryButton title="Save" onPress={onSave} />
+            <PrimaryButton title="Delete" onPress={onDelete} />
+          </View>
+        )}
       </View>
     </SafeAreaView>
   );

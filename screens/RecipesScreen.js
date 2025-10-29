@@ -78,7 +78,6 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
 
-  // ---- Item
   itemRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -110,7 +109,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 
-  // ---- FAB
   fab: {
     position: 'absolute',
     right: 14,
