@@ -1,49 +1,81 @@
-// components/Header.js
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { COLORS } from '../theme';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Header({
   title,
-  rightLabel,
-  onRightPress,
   showBack = false,
   onBack,
+  rightLabel,
+  onRightPress,
 }) {
   return (
-    <View style={styles.header}>
-      {showBack ? (
-        <Pressable onPress={onBack} hitSlop={10} style={styles.back}>
-          <Text style={styles.backIcon}>{'\u2190'}</Text>
-        </Pressable>
-      ) : (
-        <View style={{ width: 34 }} />
-      )}
+    <SafeAreaView edges={['top']} style={styles.safe}>
+      <View style={styles.bar}>
+        <View style={styles.side}>
+          {showBack ? (
+            <Pressable
+              onPress={onBack}
+              hitSlop={10}
+              android_ripple={{ color: 'rgba(255,255,255,0.2)' }}
+            >
+              <Text style={styles.back}>{'\u2190'}</Text>
+            </Pressable>
+          ) : (
+            <View style={{ width: 24 }} />
+          )}
+        </View>
 
-      <Text style={styles.title}>{title}</Text>
+        <Text style={styles.title}>{title}</Text>
 
-      {rightLabel ? (
-        <Pressable onPress={onRightPress} hitSlop={10}>
-          <Text style={styles.action}>{rightLabel}</Text>
-        </Pressable>
-      ) : (
-        <View style={{ width: 60 }} />
-      )}
-    </View>
+        <View style={[styles.side, { alignItems: 'flex-end' }]}>
+          {!!rightLabel && (
+            <Pressable
+              onPress={onRightPress}
+              hitSlop={10}
+              android_ripple={{ color: 'rgba(255,255,255,0.2)' }}
+            >
+              <Text style={styles.rightLabel}>{rightLabel}</Text>
+            </Pressable>
+          )}
+        </View>
+      </View>
+    </SafeAreaView>
   );
 }
 
+const PURPLE = '#673ab7';
+
 const styles = StyleSheet.create({
-  header: {
-    height: 48,
-    paddingHorizontal: 12,
-    backgroundColor: COLORS.teal,
+  safe: {
+    backgroundColor: PURPLE,
+  },
+  bar: {
+    height: 56,
+    backgroundColor: PURPLE,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    paddingHorizontal: 16,
   },
-  back: { width: 34, alignItems: 'flex-start' },
-  backIcon: { color: COLORS.white, fontSize: 20, fontWeight: '600' },
-  title: { color: COLORS.white, fontSize: 18, fontWeight: '600' },
-  action: { color: COLORS.white, fontWeight: '600' },
+  side: {
+    width: 64,
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+  },
+  back: {
+    color: '#fff',
+    fontSize: 22,
+    fontWeight: '700',
+  },
+  title: {
+    flex: 1,
+    color: '#fff',
+    fontSize: 28,
+    fontWeight: '700',
+  },
+  rightLabel: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: '600',
+  },
 });

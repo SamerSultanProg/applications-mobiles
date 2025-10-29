@@ -50,6 +50,8 @@ export default function RecipeFormScreen({ mode, initialRecipe, onBackToList }) 
     onBackToList();
   };
 
+  const itemColor = Platform.select({ ios: '#fff', android: '#000', web: '#000' });
+
   return (
     <SafeAreaView style={styles.safe}>
       <Header
@@ -80,7 +82,7 @@ export default function RecipeFormScreen({ mode, initialRecipe, onBackToList }) 
               itemStyle={Platform.OS === 'ios' ? { fontSize: 16 } : undefined}
             >
               {Array.from({ length: 13 }).map((_, i) => (
-                <Picker.Item key={i} label={`${i} h`} value={i} />
+                <Picker.Item key={i} label={`${i} h`} value={i} color={itemColor} />
               ))}
             </Picker>
           </View>
@@ -96,7 +98,7 @@ export default function RecipeFormScreen({ mode, initialRecipe, onBackToList }) 
               itemStyle={Platform.OS === 'ios' ? { fontSize: 16 } : undefined}
             >
               {Array.from({ length: 60 }).map((_, i) => (
-                <Picker.Item key={i} label={`${i} mins`} value={i} />
+                <Picker.Item key={i} label={`${i} mins`} value={i} color={itemColor} />
               ))}
             </Picker>
           </View>

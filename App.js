@@ -1,4 +1,3 @@
-// App.js
 import React, { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -7,8 +6,8 @@ import ToastManager from 'toastify-react-native';
 import { RecipeProvider } from './data/recipeStore';
 import LoginScreen from './screens/LoginScreen';
 import SignupScreen from './screens/SignupScreen';
-import RecipeListScreen from './screens/RecipeListScreen';
 import RecipeFormScreen from './screens/RecipeFormScreen';
+import RecipesScreen from './screens/RecipesScreen';
 
 export default function App() {
   const [screen, setScreen] = useState('login');
@@ -24,20 +23,21 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <RecipeProvider>
-        {/* toast doit etre non-blocking */}
         <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
           <ToastManager position="bottom" />
         </View>
 
         {screen === 'login'  && <LoginScreen  goSignup={goSignup} goList={goList} />}
         {screen === 'signup' && <SignupScreen goList={goList} />}
+
         {screen === 'list'   && (
-          <RecipeListScreen
-            goAdd={goAdd}
-            goEdit={goEdit}
+          <RecipesScreen
+            onOpenAdd={goAdd}
+            onOpenDetail={goEdit}
             onLogout={goLogin}
           />
         )}
+
         {screen === 'form'   && (
           <RecipeFormScreen
             mode={formMode}
